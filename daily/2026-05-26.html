@@ -10,7 +10,11 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://transformix.jp/daily/2026-05-26.html">
 <meta property="og:site_name" content="Transformix">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://transformix.jp/ogp-insights.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://transformix.jp/ogp-insights.png">
 <link rel="canonical" href="https://transformix.jp/daily/2026-05-26.html">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KKLYW9GEBF"></script>
@@ -32,8 +36,8 @@
     </div>
     <div class="header-right">
       <div class="lang-toggle">
-        <button id="btn-ja" class="active" onclick="var L=&#39;ja&#39;;document.querySelectorAll(&#39;[data-ja][data-en]&#39;).forEach(function(e){e.textContent=e.getAttribute(&#39;data-&#39;+L)});document.getElementById(&#39;btn-ja&#39;).classList.toggle(&#39;active&#39;,L===&#39;ja&#39;);document.getElementById(&#39;btn-en&#39;).classList.toggle(&#39;active&#39;,L===&#39;en&#39;);var b=document.getElementById(&#39;back-link&#39;);if(b)b.setAttribute(&#39;href&#39;,L===&#39;en&#39;?&#39;/en/&#39;:&#39;/&#39;)">JP</button>
-        <button id="btn-en" onclick="var L=&#39;en&#39;;document.querySelectorAll(&#39;[data-ja][data-en]&#39;).forEach(function(e){e.textContent=e.getAttribute(&#39;data-&#39;+L)});document.getElementById(&#39;btn-ja&#39;).classList.toggle(&#39;active&#39;,L===&#39;ja&#39;);document.getElementById(&#39;btn-en&#39;).classList.toggle(&#39;active&#39;,L===&#39;en&#39;);var b=document.getElementById(&#39;back-link&#39;);if(b)b.setAttribute(&#39;href&#39;,L===&#39;en&#39;?&#39;/en/&#39;:&#39;/&#39;)">EN</button>
+        <button id="btn-ja" class="active" onclick="var L=&#39;ja&#39;;document.querySelectorAll(&#39;[data-ja][data-en]&#39;).forEach(function(e){e.textContent=e.getAttribute(&#39;data-&#39;+L)});document.documentElement.lang=L;document.getElementById(&#39;btn-ja&#39;).classList.toggle(&#39;active&#39;,L===&#39;ja&#39;);document.getElementById(&#39;btn-en&#39;).classList.toggle(&#39;active&#39;,L===&#39;en&#39;);var b=document.getElementById(&#39;back-link&#39;);if(b)b.setAttribute(&#39;href&#39;,L===&#39;en&#39;?&#39;/en/&#39;:&#39;/&#39;);document.querySelectorAll(&#39;#date-list a,#mobile-date-list a&#39;).forEach(function(a){a.setAttribute(&#39;href&#39;,a.getAttribute(&#39;href&#39;).split(&#39;?&#39;)[0]+(L===&#39;en&#39;?&#39;?lang=en&#39;:&#39;&#39;))})">JP</button>
+        <button id="btn-en" onclick="var L=&#39;en&#39;;document.querySelectorAll(&#39;[data-ja][data-en]&#39;).forEach(function(e){e.textContent=e.getAttribute(&#39;data-&#39;+L)});document.documentElement.lang=L;document.getElementById(&#39;btn-ja&#39;).classList.toggle(&#39;active&#39;,L===&#39;ja&#39;);document.getElementById(&#39;btn-en&#39;).classList.toggle(&#39;active&#39;,L===&#39;en&#39;);var b=document.getElementById(&#39;back-link&#39;);if(b)b.setAttribute(&#39;href&#39;,L===&#39;en&#39;?&#39;/en/&#39;:&#39;/&#39;);document.querySelectorAll(&#39;#date-list a,#mobile-date-list a&#39;).forEach(function(a){a.setAttribute(&#39;href&#39;,a.getAttribute(&#39;href&#39;).split(&#39;?&#39;)[0]+(L===&#39;en&#39;?&#39;?lang=en&#39;:&#39;&#39;))})">EN</button>
       </div>
     </div>
   </div>
@@ -232,5 +236,6 @@
 <footer style="background:#1e3a5f;color:#fff;text-align:center;padding:2rem 1rem;margin-top:2rem;">
   <a id="footer-back-link" href="/" style="display:inline-flex;align-items:center;gap:0.5rem;color:#fff;text-decoration:none;font-size:0.9rem;font-weight:700;opacity:0.9;border:1px solid rgba(255,255,255,0.5);padding:0.6rem 1.4rem;border-radius:4px;" data-ja="← トップページへ戻る" data-en="← Back to Top">← トップページへ戻る</a>
 </footer>
+<script data-cfasync="false">(function(){if(/[?&]lang=en(&|$)/.test(location.search)){var b=document.getElementById('btn-en');if(b)b.click();}})();</script>
 </body>
 </html>

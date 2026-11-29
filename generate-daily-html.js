@@ -100,6 +100,24 @@ ${cards}
     </div></div>`;
 }
 
+// 言語切替ボタンのonclick（2026-11-30：html lang の更新と、過去記事リンクへの ?lang=en 引き継ぎを追加）
+// migrate-daily-og-lang.js も同じ文字列を使うので、変更するときは両方を揃える
+function langToggleOnclick(lang) {
+  return `var L=&#39;${lang}&#39;;document.querySelectorAll(&#39;[data-ja][data-en]&#39;).forEach(function(e){e.textContent=e.getAttribute(&#39;data-&#39;+L)});document.documentElement.lang=L;document.getElementById(&#39;btn-ja&#39;).classList.toggle(&#39;active&#39;,L===&#39;ja&#39;);document.getElementById(&#39;btn-en&#39;).classList.toggle(&#39;active&#39;,L===&#39;en&#39;);var b=document.getElementById(&#39;back-link&#39;);if(b)b.setAttribute(&#39;href&#39;,L===&#39;en&#39;?&#39;/en/&#39;:&#39;/&#39;);document.querySelectorAll(&#39;#date-list a,#mobile-date-list a&#39;).forEach(function(a){a.setAttribute(&#39;href&#39;,a.getAttribute(&#39;href&#39;).split(&#39;?&#39;)[0]+(L===&#39;en&#39;?&#39;?lang=en&#39;:&#39;&#39;))})`;
+}
+
+// ?lang=en で来たら英語表示で開く（英語トップのリンク用）。Rocket Loaderの対象外にするため data-cfasync="false"
+const LANG_INIT_SCRIPT = `<script data-cfasync="false">(function(){if(/[?&]lang=en(&|$)/.test(location.search)){var b=document.getElementById('btn-en');if(b)b.click();}})();</script>`;
+
+// 共有画像（2026-11-30追加。それまでの日次ページには og:image が無かった）
+// インサイト専用画像。元デザインは ogp-insights-design.html
+const OG_IMAGE_URL = 'https://transformix.jp/ogp-insights.png';
+const OG_IMAGE_TAGS = `<meta property="og:image" content="${OG_IMAGE_URL}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${OG_IMAGE_URL}">`;
+
 function tabButton(key, label, isFirst) {
   const meta = SECTION_META[key];
   const tabClass = isFirst ? 'tab active' : `tab tab-${key}`;
@@ -140,8 +158,6 @@ function main() {
   const tabs = keys.map((key, i) => tabButton(key, TAB_LABEL[key], i === 0)).join('\n');
 
   function render({ titleSuffix, descSuffix, ogPath, headerDateLine, dateListId }) {
-    const langToggleOnclick = (lang) =>
-      `var L=&#39;${lang}&#39;;document.querySelectorAll(&#39;[data-ja][data-en]&#39;).forEach(function(e){e.textContent=e.getAttribute(&#39;data-&#39;+L)});document.getElementById(&#39;btn-ja&#39;).classList.toggle(&#39;active&#39;,L===&#39;ja&#39;);document.getElementById(&#39;btn-en&#39;).classList.toggle(&#39;active&#39;,L===&#39;en&#39;);var b=document.getElementById(&#39;back-link&#39;);if(b)b.setAttribute(&#39;href&#39;,L===&#39;en&#39;?&#39;/en/&#39;:&#39;/&#39;)`;
     return `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -154,7 +170,7 @@ function main() {
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://transformix.jp/daily/${ogPath}">
 <meta property="og:site_name" content="Transformix">
-<meta name="twitter:card" content="summary">
+${OG_IMAGE_TAGS}
 <link rel="canonical" href="https://transformix.jp/daily/${ogPath}">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KKLYW9GEBF"></script>
 <script>
@@ -210,6 +226,7 @@ ${sectionsHtml}
   </div>
 </footer>
 
+${LANG_INIT_SCRIPT}
 </body>
 </html>
 `;
@@ -239,4 +256,6 @@ ${sectionsHtml}
   }
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { langToggleOnclick, LANG_INIT_SCRIPT, OG_IMAGE_TAGS };
